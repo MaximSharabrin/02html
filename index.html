@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Аюрведа — цветущий сад (полная версия)</title>
+    
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container" id="gameContainer">
+        
+        <!-- Три цветка всегда сверху -->
+        <div class="garden" id="garden">
+            <div class="flower-pot">
+                <canvas id="flowerVata" width="140" height="150"></canvas>
+                <div class="flower-label vata-label">ВАТА</div>
+            </div>
+            <div class="flower-pot">
+                <canvas id="flowerPitta" width="140" height="150"></canvas>
+                <div class="flower-label pitta-label">ПИТТА</div>
+            </div>
+            <div class="flower-pot">
+                <canvas id="flowerKapha" width="140" height="150"></canvas>
+                <div class="flower-label kapha-label">КАПХА</div>
+            </div>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="progress-area" id="progressArea">
+            <span id="questionCounter">Вопрос 1 / 36</span>
+            <div class="progress-bar-bg">
+                <div class="progress-fill" id="progressFill" style="width: 2.7%;"></div>
+            </div>
+        </div>
+
+        <!-- Экран 1: Старт -->
+        <div id="startScreen" class="screen active">
+            <div class="start-screen">
+                <h1>🌿 Аюрведа<br>цветущий сад</h1>
+                <div class="subtitle">полная версия · 60 вопросов</div>
+                <p style="font-size:1.2rem; margin: 20px;">Сначала 36 основных вопросов, затем 24 уточняющих</p>
+                <button class="btn" id="startBtn">Начать тест</button>
+            </div>
+        </div>
+
+        <!-- Экран 2: Основной тест -->
+        <div id="quizScreen" class="screen">
+            <div class="question-text" id="questionDisplay">...</div>
+            <div class="answers-grid" id="answersContainer"></div>
+            <div class="nav-buttons">
+                <button class="btn-small" id="prevBtn" disabled>← Назад</button>
+                <button class="btn-small" id="nextBtn" disabled>Далее →</button>
+            </div>
+            <div style="text-align: center;" id="submitArea"></div>
+        </div>
+
+        <!-- Экран 3: Промежуточный результат -->
+        <div id="interimScreen" class="screen">
+            <h2 class="stage-header">🌱 первая часть завершена</h2>
+            <div class="result-chart" id="interimChart"></div>
+            <div class="recommendation-box" id="interimRecommendation"></div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <button class="btn-small" id="continueToDetailed">📌 продолжить (уточняющие 24)</button>
+                <button class="btn-small" id="restartFromInterim">🔄 заново</button>
+            </div>
+        </div>
+
+        <!-- Экран 4: Уточняющие вопросы -->
+        <div id="detailScreen" class="screen">
+            <div class="question-text" id="detailQuestionDisplay">...</div>
+            <div class="answers-grid" id="detailAnswersContainer"></div>
+            <div class="nav-buttons">
+                <button class="btn-small" id="detailPrevBtn" disabled>← Назад</button>
+                <button class="btn-small" id="detailNextBtn" disabled>Далее →</button>
+            </div>
+            <div style="text-align: center;" id="detailSubmitArea"></div>
+        </div>
+
+        <!-- Экран 5: Финальный результат -->
+        <div id="finalResultScreen" class="screen">
+            <h2 class="stage-header">🌸 ваш полный портрет</h2>
+            <div class="result-chart" id="finalChart"></div>
+            <div class="recommendation-box" id="finalRecommendation"></div>
+            <div class="row-buttons">
+                <button class="btn-small copy-btn" id="finalCopyBtn">📋 скопировать итог</button>
+                <button class="btn-small copy-btn" id="finalRestartBtn">🔄 заново</button>
+            </div>
+        </div>
+
+        <!-- Дисклеймер -->
+        <div class="disclaimer">⚠️ Игра не является медицинским диагнозом. Для точной диагностики обратитесь к специалисту по Аюрведе.</div>
+        
+    </div>
+
+    <!-- Подключаем скрипты. Важен порядок: сначала вопросы, потом логика -->
+    <script src="js/questions.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -245,7 +245,7 @@
         let vPerc = Math.round((totalV / grand) * 100);
         let pPerc = Math.round((totalP / grand) * 100);
         let kPerc = Math.round((totalK / grand) * 100);
-        let text = `🌿 Аюрведа — цветущий сад (полный тест)\nВата: ${vPerc}%\nПитта: ${pPerc}%\nКапха: ${kPerc}%\nПодробнее на сайте.`;
+        let text = `🌿 Аюрведа — цветущий сад\nВата: ${vPerc}%\nПитта: ${pPerc}%\nКапха: ${kPerc}%\nПодробнее на сайте.`;
         
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => alert('Скопировано!')).catch(() => fallbackCopy(text));
